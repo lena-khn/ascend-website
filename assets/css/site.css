@@ -199,7 +199,7 @@ h1, h2, h3, p { margin: 0; }
 .chip--level { left: 2%; bottom: 8%; display: grid; gap: 8px; width: 220px; }
 .chip__row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .bar { height: 7px; border-radius: 99px; background: rgba(12,12,14,0.08); overflow: hidden; }
-.bar__fill { display: block; height: 100%; width: 68%; border-radius: inherit; background: linear-gradient(90deg, #5C5C62, var(--ink)); transform-origin: left; transform: scaleX(0); transition: transform 1.6s var(--ease) .5s; }
+.bar__fill { display: block; height: 100%; width: 73%; border-radius: inherit; background: linear-gradient(90deg, #5C5C62, var(--ink)); transform-origin: left; transform: scaleX(0); transition: transform 1.6s var(--ease) .5s; }
 .is-in .bar__fill, .hero__visual.is-in .bar__fill { transform: scaleX(1); }
 .float { animation: float 7s ease-in-out infinite; }
 .chip--xp.float { animation-delay: 0s; }
@@ -512,3 +512,24 @@ h1, h2, h3, p { margin: 0; }
 .legal .meta { color: var(--ink-3); margin-bottom: 32px; }
 .legal a { color: var(--ink); font-weight: 600; }
 .legal .note { padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid var(--glass-border); margin-top: 16px; }
+.nav__cta--always { display: inline-flex; margin-left: auto; }
+.notfound { min-height: 70vh; display: grid; align-items: center; }
+.notfound__inner { display: grid; justify-items: start; gap: 20px; }
+.chip small { white-space: nowrap; }
+@media (max-width: 520px) {
+  .chip--level { width: 196px; gap: 6px; }
+  .chip--level .chip__row:last-child small:last-child { display: none; }
+}
+[hidden] { display: none !important; }
+.formcard { min-width: 0; }
+.success, .invite, .invite__row { min-width: 0; max-width: 100%; }
+.join__inner > * { min-width: 0; }
+.join__inner { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .join__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* clip (not hidden) so scrollIntoView can never shift these sections sideways */
+.hero, .join, .section--dark, .final { overflow: clip; }
+#app { overflow: clip; }
+@media (min-width: 1040px) { .card--ink { grid-column: span 2; grid-template-columns: 1fr; } }
+@media (min-width: 1240px) { .card--ink { grid-template-columns: 1fr 1.1fr; } }
+@media (min-width: 960px) { .chip--xp { top: 34%; } .chip--streak { top: 58%; } }
+.display { font-size: clamp(2.5rem, 6.4vw, 4.6rem); }

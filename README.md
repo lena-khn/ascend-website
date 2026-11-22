@@ -1,0 +1,30 @@
+# ASCEND website
+
+Landing page and waitlist for ASCEND. Plain HTML/CSS/JS plus one Vercel serverless function.
+It's separate from the Expo app and doesn't touch it.
+
+## Run locally
+
+```
+cd website
+npm install
+npm run dev     # http://localhost:4173, waitlist stored in a local Postgres (PGlite)
+npm test        # waitlist API + SQL tests
+```
+
+## Deploy on Vercel
+
+1. In Supabase → SQL editor, run `../supabase/migrations/20261124000000_waitlist.sql`.
+2. Import the GitHub repo in Vercel and set **Root Directory** to `website`. Build settings come from `vercel.json`.
+3. Add environment variables (Production and Preview):
+   - `SUPABASE_URL` – your project URL
+   - `SUPABASE_SECRET_KEY` – the secret / service-role key (server-only, never `EXPO_PUBLIC_`)
+   - `WAITLIST_IP_SALT` – any long random string
+   - `SITE_URL` (optional) – your custom domain, e.g. `https://ascend.app`; otherwise the Vercel domain is used
+4. Optional: enable **Web Analytics** in the Vercel project (cookieless).
+
+## Before launch
+
+- Add a contact email and any social accounts in `assets/js/site.js` (`SITE` at the top).
+- View sign-ups in Supabase → Table editor → `waitlist` (sort by referrals with
+  `select w.*, (select count(*) from waitlist r where r.referred_by = w.referral_code) as referrals from waitlist w order by referrals desc, created_at`).
