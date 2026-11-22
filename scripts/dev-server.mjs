@@ -6,7 +6,7 @@
 // project. Without them it runs the exact SQL migration in an in-process Postgres (PGlite),
 // stored in website/.data/, so the full flow can be tested offline.
 
-import { readFile, stat } from 'node:fs/promises';
+import { mkdir, readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +25,7 @@ const TYPES = {
 
 export async function localStore(dataDir) {
   const { PGlite } = await import('@electric-sql/pglite');
+  await mkdir(dataDir, { recursive: true });
   const db = new PGlite(dataDir);
   const ready = await db.query(`select to_regclass('public.waitlist') as t`);
   if (!ready.rows[0].t) {
