@@ -184,8 +184,6 @@
   const shownAt = Date.now();
 
   const params = new URLSearchParams(location.search);
-  const refParam = (params.get('ref') || '').trim().toUpperCase();
-  if (/^[A-F0-9]{10}$/.test(refParam)) sessionStorage.setItem('ascend-ref', refParam);
   const source = params.get('utm_source') || (document.referrer && !document.referrer.startsWith(location.origin) ? safeHost(document.referrer) : '');
 
   function safeHost(u) { try { return new URL(u).hostname; } catch { return ''; } }
@@ -203,39 +201,51 @@
   email.addEventListener('blur', () => { if (email.value.trim() && !EMAIL_RE.test(email.value.trim())) setFieldError(email, emailErr, 'That email address doesn’t look right.'); });
   consent.addEventListener('change', () => setFieldError(consent, consentErr, ''));
 
-  const inviteUrl = (code) => `${location.origin}/?ref=${code}`;
-
-  function showSuccess({ code, firstName, referrals = 0, returning = false }) {
+  function showSuccess({ code, firstName, emailed = false, returning = false }) {
     form.hidden = true;
     success.hidden = false;
     $('[data-success-eyebrow]', box).textContent = firstName ? `WELCOME, ${firstName.toUpperCase()}` : 'WELCOME, FOUNDER';
     $('[data-success-sub]', box).textContent = returning
-      ? 'Welcome back. Your spot is saved and we’ll email you when your invite is ready.'
-      : 'We’ll email you when your invite is ready. Want to move up? Share your link.';
-    const invite = $('[data-invite]', box);
-    const leave = $('[data-leave]', box);
-    if (!code) { invite.hidden = true; leave.hidden = true; return; }
-    invite.hidden = false; leave.hidden = false;
-    const url = inviteUrl(code);
-    const text = 'I just joined the ASCEND waitlist: a real-life RPG for discipline, fitness and personal growth. Join me:';
-    $('[data-invite-link]', box).value = url;
-    $('[data-share-wa]', box).href = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
-    $('[data-share-x]', box).href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-    setCount(referrals);
-  }
-  function setCount(n) {
-    $('[data-ref-count]', box).textContent = String(n);
-    $('[data-ref-label]', box).textContent = n === 1 ? 'friend joined with your link' : 'friends joined with your link';
+      ? 'Welcome back. Your spot is saved.'
+      : 'Your spot is saved. Here’s what happens next.';
+    $('[data-next-now]', box).textContent = returning
+      ? 'Your welcome email is in your inbox. Check spam if you can’t find it.'
+      : emailed
+        ? 'Check your inbox. Your welcome email is on its way.'
+        : 'You’re confirmed. Keep an eye on your inbox for launch news.';
+    $('[data-leave]', box).hidden = !code;
   }
 
-  // Returning visitor: show their saved spot and refresh the referral count.
+  // Returning visitor: show their saved spot if it still exists.
   const saved = read();
   if (saved && saved.code) {
     showSuccess({ ...saved, returning: true });
     fetch(`/api/waitlist?code=${encodeURIComponent(saved.code)}`, { headers: { Accept: 'application/json' } })
-      .then((r) => (r.status === 404 ? (write(null), location.reload(), null) : r.ok ? r.json() : null))
-      .then((d) => { if (d && typeof d.referrals === 'number') setCount(d.referrals); })
+      .then((r) => { if (r.status === 404) { write(null); location.reload(); } })
       .catch(() => {});
+  }
+
+  async function leave(code, { fromEmail = false } = {}) {
+    const res = await fetch(`/api/waitlist?code=${encodeURIComponent(code)}`, { method: 'DELETE' });
+    if (!(res.ok || res.status === 404)) throw new Error('failed');
+    const mine = read();
+    if (!mine || mine.code === code) write(null);
+    success.hidden = true;
+    form.hidden = false;
+    form.reset();
+    setMsg(fromEmail && res.status === 404
+      ? 'You’re not on the waitlist anymore. You can rejoin any time.'
+      : 'You’ve been removed from the waitlist. You can rejoin any time.', 'info');
+  }
+
+  // One-click leave from the link in the welcome email: /?leave=CODE
+  const leaveCode = (params.get('leave') || '').trim().toUpperCase();
+  if (/^[A-F0-9]{10}$/.test(leaveCode)) {
+    history.replaceState(null, '', `${location.pathname}#join`);
+    requestAnimationFrame(() => box.scrollIntoView({ block: 'center' }));
+    if (window.confirm('Leave the ASCEND waitlist? We’ll delete your email and stop sending you updates.')) {
+      leave(leaveCode, { fromEmail: true }).catch(() => setMsg('We couldn’t remove you right now. Please try the link again in a moment.'));
+    }
   }
 
   form.addEventListener('submit', async (e) => {
@@ -259,7 +269,6 @@
       consent: true,
       company: $('#wl-company', box).value,
       elapsed: Date.now() - shownAt,
-      ref: sessionStorage.getItem('ascend-ref') || undefined,
       source: source || undefined,
     };
 
@@ -273,7 +282,7 @@
       if (res.status === 201 || (res.ok && data.status === 'joined')) {
         const entry = { code: data.code, firstName: payload.firstName || '' };
         if (data.code) write(entry);
-        showSuccess({ ...entry, referrals: data.referrals || 0 });
+        showSuccess({ ...entry, emailed: data.emailed === true });
         success.focus();
         if (!reduced) success.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
@@ -292,40 +301,13 @@
     }
   });
 
-  // Copy / share
-  const copyBtn = $('[data-copy]', box);
-  copyBtn.addEventListener('click', async () => {
-    const input = $('[data-invite-link]', box);
-    try { await navigator.clipboard.writeText(input.value); } catch { input.select(); document.execCommand?.('copy'); }
-    const label = $('span', copyBtn);
-    label.textContent = 'Copied';
-    setTimeout(() => { label.textContent = 'Copy'; }, 1800);
-  });
-  const shareBtn = $('[data-share]', box);
-  if (!navigator.share) shareBtn.hidden = true;
-  shareBtn.addEventListener('click', () => {
-    navigator.share?.({ title: 'ASCEND', text: 'Join me on the ASCEND waitlist: level up your real life.', url: $('[data-invite-link]', box).value }).catch(() => {});
-  });
-
-  // Leave the waitlist
+  // Leave the waitlist from the confirmation card
   $('[data-leave]', box).addEventListener('click', async () => {
     const entry = read();
     if (!entry?.code) return;
-    if (!window.confirm('Remove your email from the ASCEND waitlist? This deletes your spot and your invite link.')) return;
-    try {
-      const res = await fetch(`/api/waitlist?code=${encodeURIComponent(entry.code)}`, { method: 'DELETE' });
-      if (res.ok || res.status === 404) {
-        write(null);
-        success.hidden = true;
-        form.hidden = false;
-        form.reset();
-        setMsg('You’ve been removed from the waitlist. You can rejoin any time.', 'info');
-      } else {
-        window.alert('We couldn’t remove you right now. Please try again in a moment.');
-      }
-    } catch {
-      window.alert('We couldn’t reach the server. Please try again.');
-    }
+    if (!window.confirm('Leave the ASCEND waitlist? We’ll delete your email and stop sending you updates.')) return;
+    try { await leave(entry.code); }
+    catch { window.alert('We couldn’t remove you right now. Please try again in a moment.'); }
   });
 
   // ---- Privacy-friendly analytics (cookieless Vercel Web Analytics) ----

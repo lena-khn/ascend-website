@@ -30,9 +30,9 @@
 
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/shots/home.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/css/site.css?v=4">
-  <script src="/assets/js/site.js?v=4" defer></script>
-  <script src="/assets/js/motion.js?v=4" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=5">
+  <script src="/assets/js/site.js?v=5" defer></script>
+  <script src="/assets/js/motion.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -291,10 +291,6 @@
           <li class="perk reveal"><h3>First into the community</h3><p>Be one of the first members of Beginner Camp, where every journey starts.</p></li>
           <li class="perk reveal"><h3>A say in what we build</h3><p>Early members tell us what works and what doesn’t, while it can still change.</p></li>
         </ul>
-        <div class="refer reveal">
-          <p><strong>Bring your crew.</strong> After you join you get a personal invite link. Every friend who joins with it moves you up the invite order.</p>
-          <a class="textlink" href="#join">Get my invite link <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
       </div>
     </section>
 
@@ -304,11 +300,11 @@
         <div class="join__copy reveal">
           <p class="kicker">Join the waitlist</p>
           <h2 class="h2" id="join-title">Claim your spot.</h2>
-          <p class="join__sub">One email when your invite is ready, plus the occasional launch update. No spam, we never sell your data, and you can leave whenever you want.</p>
+          <p class="join__sub">A welcome email now, your invite when ASCEND launches, and the occasional launch update. No spam, we never sell your data, and you can leave whenever you want.</p>
           <ul class="checks">
             <li><svg class="ico"><use href="#i-check"/></svg>Early access before the public launch</li>
             <li><svg class="ico"><use href="#i-check"/></svg>Founding member badge</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>A personal invite link to move up the list</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>A welcome email the moment you join</li>
           </ul>
         </div>
 
@@ -346,19 +342,11 @@
             <h3 class="success__title">You’re on the list.<br>Your transformation starts soon.</h3>
             <p class="success__sub" data-success-sub>We’ll email you when your invite is ready.</p>
 
-            <div class="invite" data-invite>
-              <p class="invite__label">Your personal invite link</p>
-              <div class="invite__row">
-                <input class="invite__link" type="text" readonly data-invite-link aria-label="Your personal invite link">
-                <button class="btn btn--dark btn--sm" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button>
-              </div>
-              <div class="invite__share">
-                <button class="btn btn--line btn--sm" type="button" data-share><svg class="ico"><use href="#i-share"/></svg>Share</button>
-                <a class="btn btn--line btn--sm" data-share-wa target="_blank" rel="noopener noreferrer" href="https://wa.me/">WhatsApp</a>
-                <a class="btn btn--line btn--sm" data-share-x target="_blank" rel="noopener noreferrer" href="https://x.com/intent/post">X</a>
-              </div>
-              <p class="invite__count"><b data-ref-count>0</b> <span data-ref-label>friends joined with your link</span></p>
-            </div>
+            <ol class="next" aria-label="What happens next">
+              <li><b>Now</b><span data-next-now>Check your inbox for your welcome email.</span></li>
+              <li><b>At launch</b><span>Your invite arrives by email, with the link to download ASCEND. Waitlist members get in first.</span></li>
+              <li><b>Day one</b><span>Set your goals, get your plan and start earning XP.</span></li>
+            </ol>
             <button class="linkbtn" type="button" data-leave>Leave the waitlist</button>
           </div>
         </div>
@@ -407,7 +395,7 @@
           </details>
           <details class="qa">
             <summary>How do I join the waitlist?</summary>
-            <div class="qa__a"><p>Enter your email (and first name, if you like) in the <a href="#join">waitlist form</a>. You’ll get a personal invite link straight away. Every friend who joins with it moves you up the invite order.</p></div>
+            <div class="qa__a"><p>Enter your email (and first name, if you like) in the <a href="#join">waitlist form</a>. You’ll get a welcome email straight away, and your invite to download ASCEND when it launches.</p></div>
           </details>
         </div>
       </div>

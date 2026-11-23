@@ -81,3 +81,39 @@ test('rate limits per IP', async () => {
   assert.deepEqual(codes.slice(0, 10), Array(10).fill(201));
   assert.deepEqual(codes.slice(10), [429, 429]);
 });
+
+test('welcome email: sent once on join, never for duplicates or bots, never fatal', async () => {
+  const sent = [];
+  const mailer = async (m) => { sent.push(m); return true; };
+  const run = (body, ip, m = mailer) => new Promise((resolve) => {
+    const raw = JSON.stringify(body);
+    const req = Readable.from([Buffer.from(raw)]);
+    Object.assign(req, { method: 'POST', url: '/api/waitlist', socket: { remoteAddress: ip },
+      headers: { host: 'site.test', origin: 'https://site.test', 'content-type': 'application/json', 'content-length': String(raw.length) } });
+    const res = { setHeader() {}, end(d) { resolve({ status: this.statusCode, body: JSON.parse(d) }); } };
+    handle(req, res, { store, salt: 't', mailer: m, log: { error() {} } });
+  });
+  const ok = await run(human({ email: 'mail.one@example.com', firstName: 'Ada' }), '5.5.5.1');
+  assert.equal(ok.status, 201);
+  assert.equal(ok.body.emailed, true);
+  assert.deepEqual(sent.map((m) => [m.email, m.firstName]), [['mail.one@example.com', 'Ada']]);
+  assert.match(sent[0].code, /^[A-F0-9]{10}$/);
+
+  await run(human({ email: 'MAIL.ONE@example.com' }), '5.5.5.2');                   // duplicate
+  await run({ email: 'bot@example.com', consent: true, company: 'x', elapsed: 9000 }, '5.5.5.3'); // bot
+  assert.equal(sent.length, 1);
+
+  const broken = async () => { throw new Error('smtp down'); };
+  const still = await run(human({ email: 'mail.two@example.com' }), '5.5.5.4', broken);
+  assert.equal(still.status, 201);
+  assert.equal(still.body.emailed, false);
+});
+
+test('welcome email content', async () => {
+  const { welcomeEmail } = await import('../api/_lib/email.js');
+  const m = welcomeEmail({ firstName: '<Liv>', siteUrl: 'https://ascend.test/', code: 'ABCDEF1234' });
+  assert.match(m.subject, /on the list/i);
+  assert.ok(m.html.includes('Welcome, &lt;Liv&gt;.'));          // name is escaped
+  assert.ok(m.text.includes('https://ascend.test/?leave=ABCDEF1234'));
+  assert.ok(!/[?&]ref=/.test(m.html + m.text));                   // no referral link
+});

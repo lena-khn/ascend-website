@@ -443,3 +443,10 @@ ul, ol { padding: 0; list-style: none; }
 
 /* Buttons: smooth magnetic return */
 .btn--lg, .nav__cta { transition: background-color .2s, color .2s, border-color .2s, transform .35s cubic-bezier(.16, 1, .3, 1); }
+
+/* What happens next (confirmation card) */
+.next { counter-reset: n; display: grid; margin-top: 6px; border-top: 1px solid rgba(10,10,10,.14); }
+.next li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid rgba(10,10,10,.1); }
+.next li::before { content: '0' counter(n); grid-row: span 2; font-weight: 800; font-stretch: 68%; font-size: 1.2rem; line-height: 1.2; color: var(--ink-3); }
+.next b { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.next span { color: var(--ink-2); font-size: .95rem; }

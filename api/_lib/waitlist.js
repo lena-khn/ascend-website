@@ -125,7 +125,7 @@ function sameOrigin(req) {
  *   GET    /api/waitlist?code=…     referral count for your own code
  *   DELETE /api/waitlist?code=…     leave the waitlist
  */
-export async function handle(req, res, { store, salt, log = console }) {
+export async function handle(req, res, { store, salt, mailer = null, log = console }) {
   const url = new URL(req.url, 'http://local');
   try {
     if (!store) {
@@ -153,7 +153,15 @@ export async function handle(req, res, { store, salt, log = console }) {
       if (v.error) return send(res, 400, { error: v.error, field: v.field });
 
       const result = await store.join({ ...v, ipHash: hashIp(clientIp(req), salt) });
-      if (result.status === 'joined') return send(res, 201, result);
+      if (result.status === 'joined') {
+        // Welcome email. Awaited (serverless functions stop after responding) but never fatal.
+        let emailed = false;
+        if (mailer && result.code) {
+          try { emailed = (await mailer({ email: v.email, firstName: v.firstName, code: result.code })) === true; }
+          catch (e) { log.error('Welcome email error:', e?.message || e); }
+        }
+        return send(res, 201, { ...result, emailed });
+      }
       if (result.status === 'exists') return send(res, 409, { status: 'exists', error: 'You’re already on the list with this email. We’ll be in touch.' });
       if (result.status === 'rate_limited') return send(res, 429, { error: 'Too many attempts. Please wait a while and try again.' });
       throw new Error(`Unexpected result ${JSON.stringify(result)}`);

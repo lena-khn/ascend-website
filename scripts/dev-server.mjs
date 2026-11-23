@@ -11,6 +11,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { resendMailer } from '../api/_lib/email.js';
 import { handle, supabaseStore } from '../api/_lib/waitlist.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -74,11 +75,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const key = process.env.SUPABASE_SECRET_KEY;
   const store = url && key ? supabaseStore(url, key) : await localStore(join(root, '.data', 'pglite'));
   const salt = process.env.WAITLIST_IP_SALT || 'dev-salt';
+  const mailer = resendMailer({ apiKey: process.env.RESEND_API_KEY, from: process.env.WELCOME_FROM, siteUrl: process.env.SITE_URL || `http://localhost:${port}` });
 
   createServer((req, res) => {
-    if (req.url.startsWith('/api/waitlist')) return handle(req, res, { store, salt });
+    if (req.url.startsWith('/api/waitlist')) return handle(req, res, { store, salt, mailer });
     return serveStatic(req, res);
   }).listen(port, () => {
-    console.log(`ASCEND website: http://localhost:${port}  (storage: ${url && key ? 'Supabase' : 'local PGlite'})`);
+    console.log(`ASCEND website: http://localhost:${port}  (storage: ${url && key ? 'Supabase' : 'local PGlite'}, welcome email: ${mailer ? 'on' : 'off'})`);
   });
 }
