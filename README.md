@@ -28,3 +28,10 @@ npm test        # waitlist API + SQL tests
 - Add a contact email and any social accounts in `assets/js/site.js` (`SITE` at the top).
 - View sign-ups in Supabase → Table editor → `waitlist` (sort by referrals with
   `select w.*, (select count(*) from waitlist r where r.referred_by = w.referral_code) as referrals from waitlist w order by referrals desc, created_at`).
+
+## Troubleshooting
+
+- The form says "temporarily unavailable": the function's env vars are missing or malformed. The
+  function logs the exact reason (for example a key pasted with line breaks). Fix the value in
+  Vercel → Settings → Environment Variables, then redeploy.
+- Check a key locally without writing anything: `npm run check:supabase`.
