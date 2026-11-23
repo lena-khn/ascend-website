@@ -55,7 +55,9 @@ export function supabaseStore(url, secretKey) {
       method: 'POST',
       headers: {
         apikey: secretKey,
-        Authorization: `Bearer ${secretKey}`,
+        // Legacy service_role keys are JWTs and go in Authorization too. New sb_secret_ keys
+        // must only be sent as `apikey`; the gateway maps them to the service role.
+        ...(secretKey.startsWith('eyJ') ? { Authorization: `Bearer ${secretKey}` } : {}),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(args),
