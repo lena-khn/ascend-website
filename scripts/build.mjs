@@ -12,7 +12,7 @@ const PLACEHOLDER = 'https://ascend-waitlist.vercel.app';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const site = (process.env.SITE_URL || (host ? `https://${host}` : PLACEHOLDER)).replace(/\/$/, '');
 
-const PUBLIC = ['index.html', 'privacy.html', 'terms.html', '404.html', 'favicon.svg', 'favicon.png',
+const PUBLIC = ['index.html', 'privacy.html', 'app-privacy.html', 'terms.html', '404.html', 'favicon.svg', 'favicon.png',
   'apple-touch-icon.png', 'site.webmanifest', 'robots.txt', 'sitemap.xml', 'assets'];
 const REWRITE = /\.(html|xml|txt)$/;
 
@@ -29,7 +29,7 @@ for (const file of await readdir(dist)) {
   // Every local asset referenced from HTML must exist.
   if (file.endsWith('.html')) {
     for (const [, ref] of text.matchAll(/(?:src|href)="(\/[^"#?]*)/g)) {
-      if (ref === '/' || ['/privacy', '/terms'].includes(ref)) continue;
+      if (ref === '/' || ['/privacy', '/app-privacy', '/terms'].includes(ref)) continue;
       try { await stat(join(dist, ref)); } catch { console.error(`Missing file referenced in ${file}: ${ref}`); missing++; }
     }
   }
