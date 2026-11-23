@@ -23,16 +23,16 @@
   <meta name="twitter:description" content="Daily missions, streaks, XP and ranks you have to earn. Join the waitlist for early access.">
   <meta name="twitter:image" content="https://ascend-waitlist.vercel.app/assets/img/og.png">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/shots/home.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/css/site.css?v=5">
-  <script src="/assets/js/site.js?v=5" defer></script>
-  <script src="/assets/js/motion.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=6">
+  <script src="/assets/js/site.js?v=6" defer></script>
+  <script src="/assets/js/motion.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {
@@ -49,10 +49,6 @@
   <div class="progress" aria-hidden="true"><span data-progress></span></div>
 
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
-    <symbol id="logo" viewBox="250 300 524 436">
-      <path d="M262 318 512 482 470 550 338 498Z"/><path d="M762 318 512 482 554 550 686 498Z"/>
-      <path d="M512 482 554 550 512 722 470 550Z" opacity=".7"/><path d="M512 362 550 424 512 480 474 424Z"/>
-    </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V4h11"/></g></symbol>
@@ -63,7 +59,7 @@
   <header class="nav" data-nav>
     <div class="nav__inner wrap">
       <a class="brand" href="#top" aria-label="ASCEND home">
-        <svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg>
+        <img class="brand__mark" src="/assets/img/logo-mark.png" srcset="/assets/img/logo-mark@2x.png 2x" width="25" height="28" alt="">
         <span class="brand__name">ASCEND</span>
       </a>
       <nav class="nav__links" aria-label="Main">
@@ -337,7 +333,7 @@
           </form>
 
           <div class="success" data-success hidden tabindex="-1">
-            <svg class="success__mark" aria-hidden="true"><use href="#logo"/></svg>
+            <img class="success__mark" src="/assets/img/logo-mark-ink.png" width="43" height="48" alt="">
             <p class="kicker success__eyebrow" data-success-eyebrow>Welcome, founder</p>
             <h3 class="success__title">You’re on the list.<br>Your transformation starts soon.</h3>
             <p class="success__sub" data-success-sub>We’ll email you when your invite is ready.</p>
@@ -414,7 +410,7 @@
     <div class="wrap footer__inner">
       <div class="footer__brand">
         <a class="brand" href="#top" aria-label="ASCEND, back to top">
-          <svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg>
+          <img class="brand__mark" src="/assets/img/logo-mark.png" srcset="/assets/img/logo-mark@2x.png 2x" width="25" height="28" alt="">
           <span class="brand__name">ASCEND</span>
         </a>
         <p>The personal development app that turns your goals into missions, your effort into XP, and your days into progress.</p>

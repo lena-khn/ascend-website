@@ -450,3 +450,8 @@ ul, ol { padding: 0; list-style: none; }
 .next li::before { content: '0' counter(n); grid-row: span 2; font-weight: 800; font-stretch: 68%; font-size: 1.2rem; line-height: 1.2; color: var(--ink-3); }
 .next b { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 .next span { color: var(--ink-2); font-size: .95rem; }
+
+/* App logo (eagle) */
+.brand__mark { width: auto; height: 28px; fill: none; }
+.footer .brand__mark { height: 30px; }
+.success__mark { width: auto; height: 48px; fill: none; }

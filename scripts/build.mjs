@@ -12,7 +12,7 @@ const PLACEHOLDER = 'https://ascend-waitlist.vercel.app';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const site = (process.env.SITE_URL || (host ? `https://${host}` : PLACEHOLDER)).replace(/\/$/, '');
 
-const PUBLIC = ['index.html', 'privacy.html', 'app-privacy.html', 'terms.html', '404.html', 'favicon.svg', 'favicon.png',
+const PUBLIC = ['index.html', 'privacy.html', 'app-privacy.html', 'terms.html', '404.html', 'favicon-32.png', 'favicon.png',
   'apple-touch-icon.png', 'site.webmanifest', 'robots.txt', 'sitemap.xml', 'assets'];
 const REWRITE = /\.(html|xml|txt)$/;
 

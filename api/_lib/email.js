@@ -35,7 +35,9 @@ export function welcomeEmail({ firstName, siteUrl, code }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;">
 <tr><td align="center" style="padding:40px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#111111;border:1px solid #222222;">
-<tr><td style="padding:32px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:4px;color:#EDEDEA;">ASCEND</td></tr>
+<tr><td style="padding:28px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:4px;color:#EDEDEA;">
+<img src="${esc(site)}/assets/img/email-logo.png" width="56" height="56" alt="ASCEND" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">
+<span style="vertical-align:middle;">ASCEND</span></td></tr>
 <tr><td style="padding:28px 32px 0 32px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:40px;line-height:40px;font-weight:bold;text-transform:uppercase;color:#EDEDEA;">You’re on the list.</td></tr>
 <tr><td style="padding:20px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:26px;color:#B9B9B4;">
 <p style="margin:0 0 16px 0;color:#EDEDEA;">${esc(hi)}</p>
