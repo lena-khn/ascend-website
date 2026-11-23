@@ -21,7 +21,7 @@ npm test        # waitlist API + SQL tests
    - `SUPABASE_SECRET_KEY` – the secret / service-role key (server-only, never `EXPO_PUBLIC_`)
    - `WAITLIST_IP_SALT` – any long random string
    - `SITE_URL` (optional) – your custom domain, e.g. `https://ascend.app`; otherwise the Vercel domain is used
-4. Optional: enable **Web Analytics** in the Vercel project (cookieless).
+4. Optional: enable **Web Analytics** in the Vercel project (cookieless), then set `data-analytics="vercel"` on the `<html>` tag of each page.
 
 ## Before launch
 
